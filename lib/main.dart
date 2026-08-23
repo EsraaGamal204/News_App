@@ -5,10 +5,14 @@ import 'package:news_c17/core/resources/app_theme.dart';
 import 'package:news_c17/core/resources/routes_manager.dart';
 import 'package:news_c17/ui/home/screen/home_screen.dart';
 
-void main() {
+
+
+void main()async{
   ApiManager.init();
-  runApp(const MyApp());
+
+  runApp(MyApp());
 }
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

@@ -44,7 +44,7 @@ class CategoryItem extends StatelessWidget {
                     fontSize: 32.sp
                   ),),
                   Container(
-                    padding: REdgeInsetsDirectional.only(
+                    padding: EdgeInsetsDirectional.only(
                       bottom: 9,
                       top: 9,
                       start: 16

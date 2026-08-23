@@ -33,6 +33,11 @@ class AppTheme {
         fontSize: 20.sp,
         fontWeight: FontWeight.w700,
         color: Colors.white
+      ),
+      titleMedium: TextStyle(
+          color: ColorsManager.greyColor,
+          fontSize: 12.sp,
+          fontWeight: FontWeight.w500
       )
     )
   );
