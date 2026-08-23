@@ -30,5 +30,7 @@ var response = await dio.get("/v2/everything",queryParameters: {
 ArticlesResponse articlesResponse= ArticlesResponse.fromJson(response.data);
 return articlesResponse;
 
+
   }
+
 }
