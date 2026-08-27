@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c17/core/remote/api/api_manager.dart';
 import 'package:news_c17/ui/articles/widget/article_item.dart';
 import 'package:news_c17/ui/articles/widget/article_view_model.dart';
+import 'package:news_c17/ui/articles/widget/articles_states.dart';
 import 'package:provider/provider.dart';
 
 import '../../../model/articles_response/Article.dart';
@@ -12,40 +14,41 @@ String sourceId ;
 ArticlesList(this.sourceId);
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => ArticleViewModel()..getArticles(sourceId),
-      child: Consumer<ArticleViewModel>(
-          builder: (context, viewModel, child) {
-if(viewModel.isLoading){
-  return Center(child: CircularProgressIndicator(),);
-} else if(viewModel.errorMessage!=null){
-  return SizedBox(
-    width: double.infinity,
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center ,
-      children: [
-        Text(viewModel.errorMessage??"",style: Theme.of(context).textTheme.headlineMedium,),
-        ElevatedButton(onPressed: () {
-          viewModel.getArticles(sourceId);
-        }, child: Text("Try Again")),
-      ],
-    ),
-  );
-}
-List<Article>articles =viewModel.articlesList??[];
-return  Padding(
-  padding: REdgeInsets.all(16),
-  child: ListView.separated(
-      itemBuilder: (context, index) => ArticleItem(
-        article:articles[index] ,
-      ),
-      separatorBuilder: (context, index) => SizedBox(height: 16.h,),
-      itemCount: articles.length
-  ),
-);
-          },),
-    )
+    return BlocProvider(
+        create: (context) => ArticleViewModel()..getArticles(sourceId),
+      child: BlocBuilder <ArticleViewModel,ArticlesStates>(
+          builder: (context, state) {
+            switch(state){
+              case LoadingState():
+                return Center(child: CircularProgressIndicator(),);
+              case SuccessState():
+                List<Article>articles =state.articles;
+                return  Padding(
+                  padding: REdgeInsets.all(16),
+                  child: ListView.separated(
+                      itemBuilder: (context, index) => ArticleItem(
+                        article:articles[index] ,
+                      ),
+                      separatorBuilder: (context, index) => SizedBox(height: 16.h,),
+                      itemCount: articles.length
+                  ),
+                );
 
+              case ErrorState():
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.center ,
+                  children: [
+                    Text(state.message,style:  Theme.of(context).textTheme.headlineMedium,),
+                    ElevatedButton(onPressed: () {
+
+                    }, child: Text("Try Again")),
+                  ],
+                );
+              case EmptyListState():
+                // TODO: Handle this case.
+                throw UnimplementedError();
+            }
+          },),)
 
 
 

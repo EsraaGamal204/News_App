@@ -1,36 +1,28 @@
-import 'package:flutter/material.dart';
-import 'package:news_c17/model/sources_response/Source.dart';
 
-import '../../../core/remote/api/api_manager.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_c17/core/remote/api/api_manager.dart';
+import 'package:news_c17/ui/articles/screen/sources_states.dart';
 
-class SourcesViewModel extends ChangeNotifier{
-bool isLoading=false;
-String? errorMessage;
-List<Source>? sourcesList;
+class SourcesViewModel extends Cubit<SourcesStates>{
+  SourcesViewModel():super(LoadingState());
   getSources(String categoryId)async{
-    errorMessage=null;
-    sourcesList=null;
-    //loading state
-    isLoading = true;
-    notifyListeners();
  try{
-   var response = await ApiManager.getSources(categoryId);
-   isLoading=false;
-   // status code 200:success state
+   //loading logic
+   emit(LoadingState());
+   var response= await ApiManager.getSources(categoryId);
    if(response.status!="error"){
-sourcesList= response.sources;
+     //success Logic
+     emit(SuccessState(response.sources??[]));
    }
-// status code 404:error state
    else{
-errorMessage =response.message;
+     //server error logic
+     emit(ErrorState(response.message??""));
    }
-   notifyListeners();
  }catch(e){
-//exception error
- isLoading=false;
- errorMessage ="No Internet Connection";
- notifyListeners();
+//runtime error logic
+ emit(ErrorState("No Internet Connection"));
  }
-
   }
+
+
 }
