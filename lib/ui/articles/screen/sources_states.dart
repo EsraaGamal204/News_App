@@ -1,4 +1,4 @@
-import '../../../model/sources_response/Source.dart';
+import '../../../data/model/sources_response/Source.dart';
 
 sealed class SourcesStates {}
 class LoadingState extends SourcesStates{

@@ -1,6 +1,9 @@
+import 'package:hive_ce/hive.dart';
+
 import '../sources_response/Source.dart';
 
-
+part 'Article.g.dart';
+@HiveType(typeId: 3,adapterName: "ArticleAdapter")
 class Article {
   Article({
       this.source, 
@@ -22,13 +25,21 @@ class Article {
     publishedAt = json['publishedAt'];
     content = json['content'];
   }
+  @HiveField(0)
   Source? source;
+  @HiveField(1)
   String? author;
+  @HiveField(2)
   String? title;
+  @HiveField(3)
   String? description;
+  @HiveField(4)
   String? url;
+  @HiveField(5)
   String? urlToImage;
+  @HiveField(6)
   String? publishedAt;
+  @HiveField(7)
   String? content;
 
   Map<String, dynamic> toJson() {

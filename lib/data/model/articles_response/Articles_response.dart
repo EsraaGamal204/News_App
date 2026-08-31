@@ -1,5 +1,8 @@
-import 'Article.dart';
+import 'package:hive_ce/hive.dart';
 
+import 'Article.dart';
+part 'Articles_response.g.dart';
+@HiveType(typeId: 2,adapterName:"ArticlesResponseAdapter" )
 class ArticlesResponse {
   ArticlesResponse({
       this.status, 
@@ -20,10 +23,15 @@ class ArticlesResponse {
       });
     }
   }
+  @HiveField(0)
   String? status;
+  @HiveField(1)
   num? totalResults;
+  @HiveField(2)
   String? code;
+  @HiveField(3)
   String? message;
+  @HiveField(4)
   List<Article>? articles;
 
   Map<String, dynamic> toJson() {

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_c17/model/category_model.dart';
+
 import 'package:news_c17/ui/articles/screen/sources_states.dart';
 import 'package:news_c17/ui/articles/screen/sources_view_model.dart';
 
+import '../../../core/DI/di.dart';
 import '../../../core/resources/colors_manager.dart';
-import '../../../model/sources_response/Source.dart';
+import '../../../data/model/category_model.dart';
+import '../../../data/model/sources_response/Source.dart';
 import '../widget/articles_list.dart';
 
 
@@ -27,7 +29,7 @@ class _ArticlesScreenState extends State<ArticlesScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SourcesViewModel()..getSources(widget.category.id),
+      create: (context) => getIt.get<SourcesViewModel>()..getSources(widget.category.id),
       child:BlocBuilder<SourcesViewModel,SourcesStates>(
         builder: (context, state) {
           switch(state) {

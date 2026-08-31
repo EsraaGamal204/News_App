@@ -1,15 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:hive_ce_flutter/adapters.dart';
 import 'package:news_c17/core/remote/api/api_manager.dart';
 import 'package:news_c17/core/resources/app_theme.dart';
 import 'package:news_c17/core/resources/routes_manager.dart';
+import 'package:news_c17/hive_registrar.g.dart';
 import 'package:news_c17/ui/home/screen/home_screen.dart';
+
+import 'core/DI/di.dart';
 
 
 
 void main()async{
+  WidgetsFlutterBinding.ensureInitialized();
   ApiManager.init();
-
+  configureDependencies();
+ await Hive.initFlutter();
+ Hive.registerAdapters();
   runApp(MyApp());
 }
 
